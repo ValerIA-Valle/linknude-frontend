@@ -1,0 +1,92 @@
+:host {
+  --nude: #faf6f0;
+  --rose: #c87d87;
+  --rose-deep: #ad626e;
+  --rose-blush: #d49b9b;
+  --ink: #493c3c;
+  --muted: #8d7c78;
+  --line: #eadbd5;
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(212, 155, 155, .13), transparent 28%),
+    var(--nude);
+  color: var(--ink);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container {
+  width: min(1240px, 100%);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: clamp(2rem, 5vw, 5.2rem);
+  margin: 0 auto;
+  padding: 0 3.2rem 4rem;
+}
+
+.editor-column { min-width: 0; }
+.dashboard-header { min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(126,91,87,.12); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; text-decoration: none; }
+.brand-mark { width: 31px; height: 31px; border-radius: 50%; object-fit: cover; }
+.account-actions { display: flex; align-items: center; gap: .85rem; }
+.account-name { color: var(--muted); font-size: .79rem; }
+.share-button, .logout-button { padding: .56rem .8rem; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.7); color: var(--ink); cursor: pointer; font: inherit; font-size: .79rem; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+.share-button { border-color: var(--rose); color: var(--rose-deep); }
+.share-button:hover { background: var(--rose); color: white; }
+.logout-button:hover { border-color: var(--rose); color: var(--rose-deep); }
+.page-heading { padding: 2.45rem 0 1.55rem; }
+.eyebrow, .section-step { color: var(--rose-deep); font-size: .66rem; font-weight: 700; letter-spacing: .14em; }
+.page-heading h1 { margin: .55rem 0 .45rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 500; letter-spacing: -.05em; }
+.page-heading h1 span, .share-dialog h2 span { color: var(--rose); }
+.page-heading p, .dialog-subtitle { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+
+.editor-card { padding: 1.65rem; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,253,250,.88); box-shadow: 0 11px 32px rgba(94,65,65,.045); }
+.section-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.section-heading h2 { margin: .38rem 0 1.3rem; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; font-weight: 500; letter-spacing: -.025em; }
+.heading-flower { color: var(--rose-blush); font-size: 1.5rem; }
+.profile-edit-layout { display: grid; grid-template-columns: 90px minmax(0,1fr); align-items: center; gap: 1.35rem; }
+.avatar-editor { display: flex; flex-direction: column; align-items: center; gap: .42rem; }
+.avatar-picker { width: 74px; height: 74px; position: relative; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.avatar-image, .preview-avatar { display: grid; place-items: center; border-radius: 50%; background-color: #f0dfda; background-position: center; background-size: cover; color: var(--rose-deep); font-family: Georgia, 'Times New Roman', serif; font-size: 1.65rem; }
+.avatar-image { width: 100%; height: 100%; border: 2px solid white; box-shadow: 0 3px 12px rgba(98,65,65,.12); }
+.avatar-add { position: absolute; right: -2px; bottom: -1px; width: 25px; height: 25px; display: grid; place-items: center; border: 2px solid #fffdfa; border-radius: 50%; background: var(--rose); color: white; font-size: 1.1rem; line-height: 1; }
+.avatar-caption { color: var(--muted); font-size: .7rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.profile-fields { display: grid; grid-template-columns: 1fr 1.15fr; gap: .8rem; }
+.form-group { min-width: 0; margin-bottom: .95rem; }
+.form-group label { display: block; margin-bottom: .42rem; color: #806b66; font-size: .65rem; font-weight: 700; letter-spacing: .09em; }
+.optional-label { margin-left: .35rem; color: #b6a7a1; font-size: .57rem; }
+.input-field { width: 100%; min-height: 43px; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: #fff; color: var(--ink); font: inherit; font-size: .82rem; transition: border-color .18s ease, box-shadow .18s ease; }
+.input-field:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(200,125,135,.12); }
+.input-field::placeholder { color: #bcaeaa; }
+.bio-group { position: relative; margin-top: .2rem; }
+.bio-input { min-height: 78px; resize: vertical; line-height: 1.5; }
+.character-count { position: absolute; right: .65rem; bottom: .6rem; color: #a89893; font-size: .67rem; }
+.character-count.at-limit { color: var(--rose-deep); }
+.btn-primary { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: var(--rose); color: white; cursor: pointer; font: inherit; font-size: .83rem; font-weight: 650; transition: background .18s ease, transform .18s ease; }
+.btn-primary:not(:disabled):hover { background: var(--rose-deep); transform: translateY(-1px); }
+.btn-primary:disabled { cursor: wait; opacity: .7; }
+.save-profile-button { margin-top: .15rem; }
+
+@media (max-width: 900px) {
+  .dashboard-container { grid-template-columns: minmax(0,1fr) 290px; gap: 1.7rem; padding-right: 1.5rem; padding-left: 1.5rem; }
+}
+
+@media (max-width: 720px) {
+  .dashboard-container { grid-template-columns: 1fr; gap: 1.5rem; padding: 0 1.15rem 2rem; }
+  .dashboard-header { min-height: 70px; }
+  .page-heading { padding: 1.8rem 0 1.2rem; }
+}
+
+@media (max-width: 500px) {
+  .account-actions { gap: .45rem; }
+  .account-name { display: none; }
+  .share-button, .logout-button { padding: .5rem .6rem; font-size: .71rem; }
+  .share-button span { display: none; }
+  .editor-card { padding: 1.15rem; }
+  .profile-fields { grid-template-columns: 1fr; gap: 0; }
+  .profile-edit-layout { grid-template-columns: 72px minmax(0,1fr); gap: .85rem; align-items: start; }
+  .avatar-picker { width: 64px; height: 64px; }
+  .section-heading h2 { font-size: 1.15rem; }
+}

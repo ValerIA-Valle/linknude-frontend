@@ -1,0 +1,75 @@
+<main class="landing-page">
+  <header class="topbar">
+    <a class="brand" routerLink="/" aria-label="LinkNude, inicio">
+      <img class="brand-mark" src="/unirse.png" alt="LinkNude">
+      <span>LinkNude</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Navegación principal">
+      <a class="login-link" routerLink="/login">Iniciar sesión</a>
+      <a class="signup-link" routerLink="/register">Registrarse</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Tu espacio, tu esencia</span>
+      <h1>Todo lo que eres,<br><em>en un solo link.</em></h1>
+      <p class="hero-description">
+        Reúne tus redes, proyectos y lugares favoritos en una página que se siente tan única como tú.
+      </p>
+
+      <form class="username-form" (ngSubmit)="goToRegister()">
+        <label class="sr-only" for="username">Elige tu nombre de usuario</label>
+        <span class="url-prefix">linknude.com/</span>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [(ngModel)]="username"
+          placeholder="tuusuario"
+          autocomplete="username">
+        <button type="submit" [disabled]="!username.trim()">Crear mi página <span aria-hidden="true">→</span></button>
+      </form>
+
+      <p class="helper-text"><span aria-hidden="true">✦</span> Gratis para empezar. Lista en minutos.</p>
+
+      <div class="social-proof">
+        <div class="proof-avatars" aria-hidden="true"><span>V</span><span>M</span><span>A</span></div>
+        <p><strong>Una página bonita.</strong><br>Un lugar para todo lo tuyo.</p>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Vista de ejemplo de un perfil LinkNude">
+      <span class="decor decor-one" aria-hidden="true">✳</span>
+      <span class="decor decor-two" aria-hidden="true">✦</span>
+      <div class="profile-card">
+        <div class="profile-cover"></div>
+        <div class="profile-content">
+          <div class="profile-avatar">U</div>
+          <span class="profile-handle">@{{ profileUsername }}</span>
+          <h2>{{ profileName }}</h2>
+          <p>{{ profileBio }}</p>
+          <div class="profile-socials" aria-label="Instagram, TikTok y sitio web">
+            <span>◎</span><span>♪</span><span>↗</span>
+          </div>
+          <div class="sample-link sample-link-primary">
+            <span class="sample-icon">◎</span> Mi Instagram <span class="sample-arrow">↗</span>
+          </div>
+          <div class="sample-link">
+            <span class="sample-icon">♡</span> Mis proyectos <span class="sample-arrow">↗</span>
+          </div>
+          <div class="sample-link">
+            <span class="sample-icon">✿</span> Cosas que me gustan <span class="sample-arrow">↗</span>
+          </div>
+          <span class="profile-footer">hecho con <b>♡</b> LinkNude</span>
+        </div>
+      </div>
+      <div class="floating-note"><span>✿</span> tu mundo, en un solo lugar</div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <span>Hecho para compartir lo que te hace ser tú.</span>
+    <span class="footer-flower" aria-hidden="true">✿</span>
+  </footer>
+</main>

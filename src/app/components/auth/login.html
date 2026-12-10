@@ -1,0 +1,40 @@
+<main class="auth-shell">
+  <a class="auth-brand" routerLink="/">
+    <img class="brand-mark" src="/unirse.png" alt="LinkNude">
+    <span>LinkNude</span>
+  </a>
+  <section class="auth-card">
+    <span class="auth-kicker">Qué bueno verte</span>
+    <h1>Inicia sesión</h1>
+    <p class="auth-subtitle">Vuelve a tu espacio y sigue compartiendo lo que te inspira.</p>
+
+    <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="login-identifier">Usuario o correo electrónico</label>
+        <input
+          id="login-identifier"
+          formControlName="identifier"
+          autocomplete="username"
+          [class.invalid]="showError('identifier')"
+          placeholder="tuusuario o correo@ejemplo.com">
+        <span class="field-error" *ngIf="showError('identifier')">Ingresa tu usuario o correo electrónico.</span>
+      </div>
+      <div class="form-field">
+        <label for="login-password">Contraseña</label>
+        <input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [class.invalid]="showError('password')"
+          placeholder="Tu contraseña">
+        <span class="field-error" *ngIf="showError('password')">Ingresa tu contraseña.</span>
+      </div>
+      <button class="auth-submit" type="submit" [disabled]="loginForm.invalid || loading">
+        {{ loading ? 'Entrando…' : 'Iniciar sesión' }}
+      </button>
+    </form>
+    <p class="auth-switch">¿Aún no tienes cuenta? <a routerLink="/register">Crea la tuya</a></p>
+  </section>
+  <a class="back-home" routerLink="/">← Volver al inicio</a>
+</main>

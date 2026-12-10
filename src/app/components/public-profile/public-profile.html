@@ -1,0 +1,99 @@
+<div class="profile-page">
+
+  <!-- Fondo decorativo -->
+  <div class="bg-decoration"></div>
+
+  <!-- ── Estado: Cargando ───────────────────────────────── -->
+  <div class="profile-card skeleton-card" *ngIf="isLoading" aria-busy="true" aria-label="Cargando perfil">
+    <div class="skeleton skeleton-avatar"></div>
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-bio"></div>
+    <div class="skeleton skeleton-btn"></div>
+    <div class="skeleton skeleton-btn"></div>
+    <div class="skeleton skeleton-btn"></div>
+  </div>
+
+  <!-- ── Estado: Error ─────────────────────────────────── -->
+  <div class="profile-card error-card" *ngIf="!isLoading && hasError">
+    <span class="error-icon">🥀</span>
+    <h1 class="profile-title">Perfil no encontrado</h1>
+    <p class="profile-bio">El usuario <strong>{{ username }}</strong> no existe o no está disponible.</p>
+  </div>
+
+  <!-- ── Estado: Contenido cargado ─────────────────────── -->
+  <div class="profile-card" *ngIf="!isLoading && !hasError">
+
+    <!-- Avatar -->
+    <div class="avatar-wrapper">
+      <div
+        class="avatar"
+        [style.backgroundImage]="profile?.avatarUrl ? 'url(' + profile!.avatarUrl + ')' : 'none'"
+        [attr.aria-label]="'Avatar de ' + (profile?.displayName || profile?.title || username)"
+      >
+        <span *ngIf="!profile?.avatarUrl" class="avatar-initials">{{ initials }}</span>
+      </div>
+      <div class="avatar-ring"></div>
+    </div>
+
+    <!-- Nombre / Título -->
+    <h1 class="profile-title">{{ profile?.displayName || profile?.title || username }}</h1>
+
+    <!-- Biografía -->
+    <p class="profile-bio" *ngIf="profile?.bio">{{ profile?.bio }}</p>
+
+    <div class="social-row" *ngIf="links.length">
+      <a
+        *ngFor="let link of links"
+        class="social-icon"
+        [attr.data-platform]="getPlatform(link).id"
+        [href]="link.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="onLinkClick(link.id)"
+        [attr.aria-label]="getPlatform(link).name">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="getPlatform(link).svgPath"></path></svg>
+      </a>
+    </div>
+
+    <!-- Separador decorativo -->
+    <div class="divider" aria-hidden="true">
+      <span class="divider-dot"></span>
+      <span class="divider-dot"></span>
+      <span class="divider-dot"></span>
+    </div>
+
+    <!-- Lista de enlaces activos -->
+    <div class="links-container" role="list">
+      <a
+        class="link-btn"
+        role="listitem"
+        *ngFor="let link of links"
+        [href]="link.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="onLinkClick(link.id)"
+        [attr.aria-label]="'Abrir enlace: ' + link.title"
+        [title]="link.url"
+      >
+        <span class="link-icon" [attr.data-platform]="getPlatform(link).id" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path [attr.d]="getPlatform(link).svgPath"></path></svg>
+        </span>
+        <span class="link-label">{{ link.title }}</span>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Estado vacío (perfil cargado pero sin links activos) -->
+    <div class="empty-state" *ngIf="links.length === 0">
+      <span class="empty-icon" aria-hidden="true">🌸</span>
+      <p>Aún no hay enlaces publicados.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="profile-footer">
+      <span>hecho con</span>
+      <span class="footer-heart" aria-hidden="true">♡</span>
+    </footer>
+
+  </div>
+</div>

@@ -1,0 +1,443 @@
+/* ============================================================
+   Paleta Nude & Rose — Public Profile
+   Mismas variables que el Dashboard
+   ============================================================ */
+:host {
+  --bg-beige:      #faf6f0;
+  --panel-bg:      #ffffff;
+  --card-bg:       #f8f1ea;
+  --pink-primary:  #c87d87;
+  --pink-hover:    #ad626e;
+  --pink-soft:     #f4e3e5;
+  --rose-blush:    #d49b9b;
+  --text-dark:     #4a3e3d;
+  --text-muted:    #8c7a7b;
+  --border-color:  #e8dcd3;
+  --font:          'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================================================
+   Página completa
+   ============================================================ */
+.profile-page {
+  min-height: 100vh;
+  background-color: var(--bg-beige);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem 4rem;
+  font-family: var(--font);
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Decoración de fondo: círculos difuminados */
+.bg-decoration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-decoration::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 155, 155, 0.2) 0%, transparent 70%);
+}
+
+.bg-decoration::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 227, 229, 0.4) 0%, transparent 70%);
+}
+
+/* ============================================================
+   Tarjeta principal (tipo smartphone centrado)
+   ============================================================ */
+.profile-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--panel-bg);
+  border-radius: 28px;
+  padding: 2.5rem 2rem 2rem;
+  box-shadow:
+    0 20px 60px rgba(200, 125, 135, 0.12),
+    0 4px 16px rgba(74, 62, 61, 0.06);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  animation: fadeInUp 0.5s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Avatar
+   ============================================================ */
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--pink-soft);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  border: 3px solid var(--panel-bg);
+  box-shadow: 0 4px 14px rgba(200, 125, 135, 0.25);
+}
+
+.avatar-initials {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--pink-primary);
+  line-height: 1;
+  user-select: none;
+}
+
+/* Anillo exterior animado */
+.avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--pink-primary);
+  opacity: 0.35;
+  animation: pulse-ring 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1);   opacity: 0.35; }
+  50%       { transform: scale(1.06); opacity: 0.15; }
+}
+
+/* ============================================================
+   Textos del perfil
+   ============================================================ */
+.profile-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.profile-bio {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 1.2rem 0;
+  line-height: 1.6;
+  max-width: 340px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1.15rem;
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: #fffdfa;
+  color: var(--pink-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+  border-color: var(--rose-blush);
+  background: #fff7f5;
+}
+
+.social-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   Separador decorativo
+   ============================================================ */
+.divider {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--pink-primary);
+  opacity: 0.45;
+}
+
+.divider-dot:nth-child(2) {
+  opacity: 0.7;
+  width: 7px;
+  height: 7px;
+}
+
+/* ============================================================
+   Botones de enlaces
+   ============================================================ */
+.links-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.link-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fffdfa;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: 0.9rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(200, 125, 135, 0.1);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sutil al hacer hover */
+.link-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.link-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.link-btn:hover {
+  background: #fff8f6;
+  border-color: var(--pink-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(200, 125, 135, 0.16);
+}
+
+.link-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 125, 135, 0.3);
+}
+
+.link-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  color: var(--pink-primary);
+}
+
+.link-icon[data-platform="WHATSAPP"] { color: #3a9161; }
+.link-icon[data-platform="TIKTOK"],
+.link-icon[data-platform="X"] { color: #292529; }
+.link-icon[data-platform="YOUTUBE"] { color: #d33136; }
+.link-icon[data-platform="SPOTIFY"] { color: #1d9a51; }
+.link-icon[data-platform="FACEBOOK"] { color: #4267a9; }
+.link-icon svg { width: 18px; height: 18px; fill: currentColor; }
+
+.link-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-arrow {
+  flex-shrink: 0;
+  opacity: 0.7;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.link-btn:hover .link-arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* ============================================================
+   Estado vacío
+   ============================================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.empty-icon {
+  font-size: 2rem;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.profile-footer {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0.65;
+}
+
+.footer-heart {
+  color: var(--pink-primary);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Skeleton (estado de carga)
+   ============================================================ */
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--card-bg) 25%,
+    var(--pink-soft) 50%,
+    var(--card-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin-bottom: 1.2rem;
+}
+
+.skeleton-title {
+  width: 55%;
+  height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-bio {
+  width: 80%;
+  height: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 25px;
+  margin-bottom: 0.85rem;
+}
+
+/* ============================================================
+   Error state
+   ============================================================ */
+.error-card {
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 520px) {
+  .profile-page {
+    padding: 2rem 0.75rem 3rem;
+    align-items: flex-start;
+  }
+
+  .profile-card {
+    border-radius: 20px;
+    padding: 2rem 1.4rem 1.6rem;
+  }
+
+  .profile-title {
+    font-size: 1.3rem;
+  }
+
+  .avatar {
+    width: 82px;
+    height: 82px;
+  }
+
+  .avatar-initials {
+    font-size: 1.9rem;
+  }
+}

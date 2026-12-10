@@ -1,0 +1,207 @@
+<main class="dashboard-container">
+  <section class="editor-column">
+    <header class="dashboard-header">
+      <a class="brand" routerLink="/" aria-label="LinkNude, inicio"><img class="brand-mark" src="/unirse.png" alt="LinkNude"> LinkNude</a>
+      <div class="account-actions">
+        <button class="share-button" type="button" (click)="showShareModal = true">↗ <span>Compartir</span></button>
+        <span class="account-name">@{{ username }}</span>
+        <button class="logout-button" type="button" (click)="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="page-heading">
+      <span class="eyebrow">TU ESPACIO CREATIVO</span>
+      <h1>Hazlo muy tuyo<span>.</span></h1>
+      <p>Un rincón para reunir todo lo que quieres compartir.</p>
+    </div>
+
+    <section class="editor-card profile-editor" aria-labelledby="profile-heading">
+      <div class="section-heading">
+        <div>
+          <span class="section-step">01 / TU PERFIL</span>
+          <h2 id="profile-heading">La primera impresión</h2>
+        </div>
+        <span class="heading-flower" aria-hidden="true">✿</span>
+      </div>
+
+      <div class="profile-edit-layout">
+        <div class="avatar-editor">
+          <button class="avatar-picker" type="button" (click)="openAvatarPicker()" aria-label="Cambiar foto de perfil">
+            <span
+              class="avatar-image"
+              [style.backgroundImage]="avatarUrl ? 'url(' + avatarUrl + ')' : 'none'">
+              <span *ngIf="!avatarUrl">{{ (displayName || username).charAt(0).toUpperCase() }}</span>
+            </span>
+            <span class="avatar-add">+</span>
+          </button>
+          <span class="avatar-caption">Tu foto</span>
+          <input #avatarInput class="visually-hidden" type="file" accept="image/*" (change)="onAvatarSelected($event)">
+        </div>
+
+        <div class="profile-fields">
+          <div class="form-group">
+            <label for="display-name">DISPLAY NAME</label>
+            <input id="display-name" class="input-field" type="text" [(ngModel)]="displayName" maxlength="80" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="avatar-url">URL DE FOTO <span class="optional-label">OPCIONAL</span></label>
+            <input id="avatar-url" class="input-field" type="url" [(ngModel)]="avatarUrl" placeholder="https://...">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group bio-group">
+        <label for="bio">BIO</label>
+        <textarea id="bio" class="input-field bio-input" [(ngModel)]="bio" maxlength="160" rows="3" placeholder="Cuéntale al mundo un poquito de ti..."></textarea>
+        <span class="character-count" [class.at-limit]="bio.length >= 160">{{ bio.length }}/160</span>
+      </div>
+
+      <button class="btn-primary save-profile-button" type="button" (click)="saveProfile()" [disabled]="isSavingProfile()">
+        {{ isSavingProfile() ? 'Guardando…' : 'Guardar perfil' }}
+      </button>
+    </section>
+
+    <section class="editor-card links-editor" aria-labelledby="links-heading">
+      <div class="section-heading">
+        <div>
+          <span class="section-step">02 / TUS ENLACES</span>
+          <h2 id="links-heading">Tus rincones online</h2>
+        </div>
+        <button class="add-link-button" type="button" (click)="openLinkModal()">+ <span>Agregar enlace</span></button>
+      </div>
+
+      <div class="list-header">
+        <span>{{ links.length }} {{ links.length === 1 ? 'enlace' : 'enlaces' }}</span>
+        <span class="save-status saving" *ngIf="isSaving"><span class="status-dot"></span> Guardando orden…</span>
+        <span class="save-status success" *ngIf="saveSuccess">✓ Orden guardado</span>
+        <span class="save-status error" *ngIf="saveError">✕ Error al guardar</span>
+      </div>
+
+      <div class="links-list" cdkDropList (cdkDropListDropped)="drop($event)">
+        <div class="link-item" *ngFor="let link of links; let i = index" cdkDrag [cdkDragData]="link">
+          <div class="cdk-drag-placeholder-custom" *cdkDragPlaceholder></div>
+          <button class="drag-handle" cdkDragHandle type="button" title="Arrastrar para reordenar" aria-label="Arrastrar para reordenar">⠿</button>
+          <span class="platform-icon" [attr.data-platform]="getPlatform(link).id">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="getPlatform(link).svgPath"></path></svg>
+          </span>
+          <div class="link-info">
+            <span class="link-position">ENLACE {{ i + 1 }}</span>
+            <span class="link-title">{{ link.title }}</span>
+            <span class="link-url">{{ link.url }}</span>
+          </div>
+          <div class="link-actions">
+            <button class="btn-edit" type="button" (click)="editLink(link)" [attr.aria-label]="'Editar ' + link.title" title="Editar enlace">✎</button>
+            <button class="btn-danger" type="button" (click)="deleteLink(link.id)" [attr.aria-label]="'Eliminar ' + link.title" title="Eliminar enlace">×</button>
+          </div>
+        </div>
+
+        <div class="empty-list" *ngIf="links.length === 0">
+          <span class="empty-icon">✿</span>
+          <p>Tu página empieza aquí</p>
+          <span>Agrega tu primer enlace para compartirlo con el mundo.</span>
+          <button type="button" class="empty-add-button" (click)="openLinkModal()">Agregar mi primer enlace</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="preview-section">
+    <div class="preview-heading">
+      <span class="preview-live-dot"></span>
+      <span>VISTA PREVIA EN VIVO</span>
+    </div>
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="preview-cover"></div>
+        <div class="preview-profile">
+          <div class="preview-avatar" [style.backgroundImage]="avatarUrl ? 'url(' + avatarUrl + ')' : 'none'">
+            <span *ngIf="!avatarUrl">{{ (displayName || username).charAt(0).toUpperCase() }}</span>
+          </div>
+          <h2 class="preview-title">{{ displayName || username || 'Perfil' }}</h2>
+          <p class="preview-bio">{{ bio || 'Agrega tu biografía aquí' }}</p>
+          <span class="preview-handle">@{{ username }}</span>
+        </div>
+
+        <div class="preview-socials" *ngIf="links.length">
+          <a
+            *ngFor="let link of links"
+            class="preview-social-icon"
+            [attr.data-platform]="getPlatform(link).id"
+            [href]="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="getPlatform(link).name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="getPlatform(link).svgPath"></path></svg>
+          </a>
+        </div>
+
+        <div class="preview-links">
+          <a class="preview-btn" *ngFor="let link of links" [href]="link.url" target="_blank" rel="noopener noreferrer">
+            <span class="preview-btn-icon" [attr.data-platform]="getPlatform(link).id">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="getPlatform(link).svgPath"></path></svg>
+            </span>
+            <span>{{ link.title }}</span>
+            <span class="preview-arrow">↗</span>
+          </a>
+          <div class="preview-empty" *ngIf="links.length === 0">Tus enlaces aparecerán aquí</div>
+        </div>
+        <footer class="preview-footer">hecho con <b>♡</b> LinkNude</footer>
+      </div>
+    </div>
+    <p class="preview-footnote">Los cambios se ven al instante</p>
+  </aside>
+</main>
+
+<div class="modal-backdrop" *ngIf="showLinkModal" (click)="closeLinkModal()" role="presentation">
+  <section class="dialog-card link-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="link-dialog-title">
+    <button class="modal-close" type="button" (click)="closeLinkModal()" [disabled]="isSavingLink()" aria-label="Cerrar">×</button>
+    <span class="section-step">AÑADE UN DESTINO</span>
+    <h2 id="link-dialog-title">
+      {{ editingLinkId !== undefined ? 'Editar enlace' : (selectedPlatform ? 'Conecta ' + selectedPlatform.name : 'Agregar enlace') }}
+    </h2>
+    <p class="dialog-subtitle">{{ selectedPlatform ? selectedPlatform.description : 'Elige una plataforma para empezar.' }}</p>
+
+    <div class="platform-grid" *ngIf="!selectedPlatform && editingLinkId === undefined">
+      <button class="platform-card" *ngFor="let platform of platforms" type="button" (click)="choosePlatform(platform)">
+        <span class="platform-icon large" [attr.data-platform]="platform.id">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="platform.svgPath"></path></svg>
+        </span>
+        <span>{{ platform.name }}</span>
+      </button>
+    </div>
+
+    <div class="link-fields" *ngIf="selectedPlatform">
+      <button class="change-platform" *ngIf="editingLinkId === undefined" type="button" (click)="selectedPlatform = undefined">← Elegir otra plataforma</button>
+      <div class="form-group">
+        <label for="link-title">TÍTULO DEL ENLACE</label>
+        <input id="link-title" class="input-field" type="text" [(ngModel)]="linkTitle" placeholder="Ej. Sígueme en Instagram">
+      </div>
+      <div class="form-group">
+        <label for="link-url">USUARIO O URL</label>
+        <input id="link-url" class="input-field" type="text" [(ngModel)]="linkInput" [placeholder]="selectedPlatform.placeholder">
+        <span class="input-hint">Si escribes tu usuario, creamos el enlace por ti.</span>
+      </div>
+      <button class="btn-primary" type="button" (click)="addLink()" [disabled]="isSavingLink()">
+        {{ isSavingLink() ? (editingLinkId !== undefined ? 'Guardando…' : 'Agregando…') : (editingLinkId !== undefined ? 'Guardar cambios' : 'Agregar a mi página') }}
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop share-backdrop" *ngIf="showShareModal" (click)="showShareModal = false" role="presentation">
+  <section class="dialog-card share-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="share-dialog-title">
+    <button class="modal-close" type="button" (click)="showShareModal = false" aria-label="Cerrar">×</button>
+    <span class="section-step">TU ESPACIO, LISTO PARA COMPARTIR</span>
+    <h2 id="share-dialog-title">Haz correr la voz<span>.</span></h2>
+    <p class="dialog-subtitle">Comparte tu página con las personas que quieres tener cerca.</p>
+    <div class="share-url-row">
+      <span>{{ publicUrl }}</span>
+      <button type="button" (click)="copyPublicUrl()">{{ copied ? '✓ Copiado' : 'Copiar enlace' }}</button>
+    </div>
+    <div class="qr-card">
+      <img [src]="qrCodeUrl" width="200" height="200" alt="Código QR de tu perfil público">
+      <span>Escanéame para visitar tu página</span>
+    </div>
+  </section>
+</div>

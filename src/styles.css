@@ -1,0 +1,49 @@
+/* ============================================================
+   Estilos globales — Reset + base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  /* Fondo base Nude para que no haya franja blanca en scroll */
+  background-color: #faf6f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Elimina el outline por defecto del navegador en favor de los
+   focus visibles definidos por cada componente */
+:focus-visible {
+  outline: 2px solid #c87d87;
+  outline-offset: 2px;
+}
+
+/* Tipografía base coherente en todo el app */
+h1, h2, h3, h4, h5, h6, p, span, button, input, label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Quita el estilo por defecto de botones y listas */
+button {
+  font-family: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
